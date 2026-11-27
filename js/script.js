@@ -1,13 +1,41 @@
 
 // OjasMindTech - Website JavaScript
 
+// Website Base Path
+const SITE_BASE = window.location.hostname === "swapneswarhub.github.io"
+    ? "/OjasMindTech"
+    : "";
+
+// Convert Root-Relative Paths for GitHub Pages
+function updateWebsitePaths(container = document) {
+
+    const elements = container.querySelectorAll("[href], [src], [action]");
+
+    elements.forEach(function (element) {
+
+        ["href", "src", "action"].forEach(function (attribute) {
+
+            const value = element.getAttribute(attribute);
+
+            if (value && value.startsWith("/") && !value.startsWith("//")) {
+                element.setAttribute(attribute, SITE_BASE + value);
+            }
+
+        });
+
+    });
+
+}
+
 // Load Shared Header and Footer
 async function loadComponent(filePath, placeholderId) {
+
     const placeholder = document.getElementById(placeholderId);
 
     if (!placeholder) return;
 
     try {
+
         const response = await fetch(filePath);
 
         if (!response.ok) {
@@ -16,9 +44,14 @@ async function loadComponent(filePath, placeholderId) {
 
         placeholder.innerHTML = await response.text();
 
+        updateWebsitePaths(placeholder);
+
     } catch (error) {
+
         console.error("Component loading error:", error);
+
     }
+
 }
 
 // Initialize Mobile Navigation
@@ -42,9 +75,11 @@ function initializeNavigation() {
         }
 
         link.addEventListener("click", function () {
+
             navMenu.classList.remove("active");
             menuToggle.textContent = "☰";
             menuToggle.setAttribute("aria-expanded", "false");
+
         });
 
     });
@@ -75,18 +110,34 @@ function updateCopyrightYear() {
 // Load Components and Initialize Website
 async function initializeWebsite() {
 
-    const basePath = window.location.pathname.includes("/about/") ||
-                     window.location.pathname.includes("/services/") ||
-                     window.location.pathname.includes("/pricing/") ||
-                     window.location.pathname.includes("/portfolio/") ||
-                     window.location.pathname.includes("/contact/") ||
-                     window.location.pathname.includes("/thank-you/")
-                     ? "../"
-                     : "./";
+    // Adjust Root-Relative Paths in the Current Page
+    updateWebsitePaths();
+
+    const isNestedPage = [
+        "/about/",
+        "/services/",
+        "/pricing/",
+        "/portfolio/",
+        "/contact/",
+        "/thank-you/"
+    ].some(function (page) {
+        return window.location.pathname.includes(page);
+    });
+
+    const basePath = isNestedPage ? "../" : "./";
 
     await Promise.all([
-        loadComponent(basePath + "components/header.html", "header-placeholder"),
-        loadComponent(basePath + "components/footer.html", "footer-placeholder")
+
+        loadComponent(
+            basePath + "components/header.html",
+            "header-placeholder"
+        ),
+
+        loadComponent(
+            basePath + "components/footer.html",
+            "footer-placeholder"
+        )
+
     ]);
 
     initializeNavigation();
