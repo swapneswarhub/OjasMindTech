@@ -1675,3 +1675,40 @@ a {
         font-size: 18px;
     }
 }
+/* Pricing Information Notice */
+.pricing-disclaimer {
+    margin-top: 30px;
+    padding: 20px 24px;
+    background: #f0f6ff;
+    border: 1px solid #c9defa;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.pricing-disclaimer p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.pricing-disclaimer p:first-child {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.pricing-disclaimer p:last-child {
+    color: #444;
+    font-size: 14px;
+}
+/* Highlight Contact Link in Pricing Notice */
+.pricing-contact-link {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pricing-contact-link:hover {
+    color: var(--orange);
+}
