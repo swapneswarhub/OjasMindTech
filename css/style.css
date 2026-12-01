@@ -1712,3 +1712,20 @@ a {
 .pricing-contact-link:hover {
     color: var(--orange);
 }
+/* Homepage - Section Spacing */
+
+.home-page .section {
+    padding: 60px 0;
+}
+
+.home-page .section-heading {
+    margin-bottom: 35px;
+}
+
+@media (max-width: 768px) {
+
+    .home-page .section {
+        padding: 45px 0;
+    }
+
+}
